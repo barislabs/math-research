@@ -1,0 +1,17 @@
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Proofs/Diagonal.lean
+'_private.Proofs.Diagonal.0.PowerDiagonal.root_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Proofs.Diagonal.0.PowerDiagonal.incompatible_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Proofs.Diagonal.0.PowerDiagonal.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Proofs.Diagonal.0.PowerDiagonal.primes_with_large_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Proofs.Diagonal.0.PowerDiagonal.atypical_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Proofs.Diagonal.0.PowerDiagonal.largeSquare_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerDiagonal.diagonal_sparse_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Proofs/BoradeMayle.lean
+'Repdigits.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed lean checks.

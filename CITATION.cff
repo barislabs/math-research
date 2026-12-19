@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite this software release and identify the specific research note or theorem used."
+type: software
+title: "BarisLabs mathematics research: perfect powers, repeated digits and composition ideals"
+authors:
+  - name: "BarisLabs"
+    website: "https://github.com/barislabs"
+contact:
+  - family-names: "Ari"
+    given-names: "Baris"
+    website: "https://github.com/barislabs"
+repository-code: "https://github.com/barislabs/math-research"
+url: "https://github.com/barislabs/math-research/releases/tag/v1.0.0"
+version: "1.0.0"
+date-released: 2026-12-19
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Lean 4
+  - combinatorics
+  - number theory
+  - formal verification

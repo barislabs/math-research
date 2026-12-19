@@ -1,0 +1,42 @@
+Checking nine-bases/verify.py
+Verified 2387 interval bases, 4 alternative witnesses, and 9 exceptional bases below 6400.
+Checking perfect-powers/verify.py
+Checked 13,125 prime exponent patterns, with d=3 as a boundary check
+d=4, n=160: {'solutions': 253, 'with repeats': 87, 'fourth removal': 8, 'one square': 8, 'excess': 4, 'cube and omission': 2}; removal sizes [13, 10, 5, 130]
+d=5, n=28: {'solutions': 57, 'with repeats': 40, 'fourth removal': 19, 'one square': 11, 'excess': 14, 'cube and omission': 5}; removal sizes [2, 1, 1, 26]
+d=6, n=18: {'solutions': 53, 'with repeats': 50, 'fourth removal': 10, 'one square': 6, 'excess': 8, 'cube and omission': 1}; removal sizes [2, 1, 0, 17]
+Checking perfect-powers/verify_sharp.py
+rotation length 1: 1 of 1 samples pass
+rotation length 2: 3 of 4 samples pass
+rotation length 3: 16 of 27 samples pass
+rotation length 4: 125 of 256 samples pass
+rotation length 5: 1,296 of 3,125 samples pass
+rotation length 6: 16,807 of 46,656 samples pass
+2 colours: 16 assignments, 5 forest records
+3 colours: 729 assignments, 55 forest records
+4 colours: 65,536 assignments, 993 forest records
+Checking perfect-powers/check_forest.py
+2 colours {'cuts': 255, 'assignments': 256, 'balanced': 24}
+3 colours {'cuts': 39175, 'assignments': 19683, 'balanced': 100}
+4 colours {'cuts': 193018, 'assignments': 65536, 'balanced': 336}
+Checking compositions/search_compositions.py --check
+1024 exact agreement checks
+Independent length-layer counts agree at the cumulative-ratio obstruction
+Checking compositions/verify_short.py
+53828 exact boundary checks through weight 20
+65519 minimum and equality checks through weight 16
+7049 two-valued extremality and rank-equivalence checks through weight 16
+Checking compositions/next/verify_gap_proof.py
+285 direct triple checks and 8807 direct log-concavity bases
+441 offset patterns, 80430 unbounded nonnegative Newton certificates
+240 independent greedy checks of the rank-difference identity and both families
+Checking compositions/next/independent.py
+Counter({'rank identities': 540, 'dominant': 174})
+Counter({'strata': 80430, 'finite': 8807, 'triple extra': 1260, 'patterns': 441, 'triple': 285})
+Checking compositions/next/triples.py
+41664 triples checked
+Checking compositions/next/verify_smoothing.py
+216 exact exchangeability checks and 87 smoothing-bound checks
+Checking compositions/next/verify_quadratic.py
+424 exact moment-identity checks and 50 quadratic smoothing checks
+Passed python checks.
