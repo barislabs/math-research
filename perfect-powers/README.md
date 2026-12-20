@@ -1,5 +1,9 @@
 # Products of one fewer factor than the power
 
+For the full classification of both versions for every fixed $1<k<d$, see
+[Problem 34 in v1.1.0](../problem-34/README.md). This earlier note also gives
+a finer logarithmic estimate for the special case $k=d-1$.
+
 How few integers can one remove from 1 through $n$ so that no three left
 multiply to a fourth power? For instance, $60\cdot90\cdot150=30^4$ forces
 at least one deletion when $n\ge150$.

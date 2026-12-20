@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={BarisLabs},pdftitle={The lower density of sums of three binary squares}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\small BarisLabs\hfill \href{https://github.com/barislabs/math-research/releases/tag/v1.1.0}{Release v1.1.0}\par}
+\vspace{2pt}\hrule\vspace{15pt}
+{\LARGE\bfseries The lower density of sums of three\\[3pt] binary squares\par}
+\vspace{2pt}
+{\large Baris Ari}\hfill{\small Research direction \(\cdot\) BarisLabs}
+\par\vspace{8pt}
+A \emph{binary square} is zero or a positive integer whose binary expansion
+consists of two copies of the same word. A word of length \(m\) and value
+\(x\) gives \(x(2^m+1)\), where \(2^{m-1}\le x<2^m\).
+Let \(S_3\) be the set of sums of three binary squares, allowing repetitions.
+
+\textbf{Proposition.} \emph{The lower asymptotic density satisfies}
+\[
+  \liminf_{N\to\infty}
+  \frac{\#(S_3\cap\{1,\ldots,N\})}{N}
+  \ \le\ \frac56\ <\ \frac9{10}.
+\]
+This proves Conjecture 13 of Madhusudan, Nowotka, Rajasekaran
+and Shallit~[1]. Their proof of Theorem 7 uses the two longest words
+and a common modulus at a power of two. Here we count residues on an
+interval immediately below each such power.
+
+\begin{proof}
+For \(m\ge1\) put \(D=2^m\). Consider an integer in
+\[
+                   I_m=[3D^2/2,\,2D^2).
+\]
+No summand can have a word longer than \(m\) bits, since the smallest
+such square is at least \(2D^2\). Every summand is therefore below \(D^2\),
+and a shorter word gives a square below \(D^2/4\). Consequently, any
+representation must use at least two words of length \(m\).
+
+Both corresponding squares are divisible by \(D+1\). Thus the residue
+of the sum comes from zero or a shorter word, even if all three words
+have length \(m\). There are at most
+\(1+\sum_{j=1}^{m-1}2^{j-1}=D/2\) such residues. Each occurs at most
+\(D/2\) times in \(I_m\), since its length is \(D^2/2<(D/2)(D+1)\).
+At most \(D^2/4\) of the \(D^2/2\) integers in \(I_m\) belong to \(S_3\).
+
+The intervals are disjoint, and 1 is also missing. Up to
+\(N_M=2\cdot4^M-1\) the number of missing positive integers is therefore
+at least
+\[
+     1+\sum_{m=1}^M 4^{m-1}=\frac{4^M+2}{3}>\frac{N_M}{6}.
+\]
+Taking the lower limit along these cutoffs gives the claimed bound.
+\end{proof}
+\vfill
+\hrule\vspace{5pt}
+{\small [1] P. Madhusudan, D. Nowotka, A. Rajasekaran and J. Shallit,
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2018.18}{\emph{Lagrange's Theorem for Binary Squares}},
+MFCS 2018, Article 18, Theorem 7 and Conjecture 13.
+The \href{https://arxiv.org/abs/1710.04247}{preprint} numbers the conjecture 15.\par}
+{\small\emph{Research roles and AI disclosure.} Baris Ari directed the research through BarisLabs and selected this result
+for publication. OpenAI Codex agents developed the mathematical argument,
+wrote the manuscript and Lean proof, and checked them, including
+independent AI agent review.
+Original text is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+where BarisLabs controls the rights.\par}
+\end{document}

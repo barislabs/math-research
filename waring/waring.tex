@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={BarisLabs},pdftitle={The exact Waring order for repeated digit blocks}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\top}}
+\pagestyle{myheadings}
+\markright{\small\textsc{BarisLabs}\quad\textit{The exact Waring order for repeated digit blocks}}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The exact Waring order for repeated digit blocks\par}
+\vspace{9pt}
+{\large Baris Ari\par}
+{\small Research direction \(\cdot\) BarisLabs \(\cdot\) \href{https://github.com/barislabs/math-research/releases/tag/v1.1.0}{Release v1.1.0}\par}
+\end{center}
+\begin{abstract}
+For integers \(b,k\ge2\), consider the positive integers whose base-\(b\)
+expansions consist of \(k\) copies of one block. We prove that the least
+number of summands needed to represent every sufficiently large multiple
+of their common gcd is \(b^{k-1}+k\). In particular, seven binary cubes
+suffice and six fail infinitely often. The upper bound uses two long
+blocks to control the rounding errors in a Vandermonde system. Counting
+near the first occurrence of a new block length gives the matching lower bound.
+\end{abstract}
+
+\section{The order and its lower bound}
+Fix \(b,k\ge2\) and put
+\[
+ d=k-1,\qquad P(x)=\sum_{j=0}^d x^j,\qquad
+ g=\gcd(k,P(b)),\qquad h=b^{k-1},\qquad R=b^k.
+\]
+Repeating a block of length \(m\ge1\) and value \(a\) gives \(aP(T)\),
+where \(T=b^m\) and \(T/b\le a<T\). We call such an integer a
+\emph{repetition}. For instance, \(42=(101010)_2\) is a binary cube.
+Summands may coincide. Let \(W_b(k)\) be the least \(w\) for which every
+sufficiently large multiple of \(g\) is a sum of at most \(w\) repetitions.
+
+Kane, Sanna and Shallit \cite{KSS} identified \(g\) as the gcd of the
+repetitions, proved \(W_2(k)\le 2^{O(k^3)}\) and discussed the extension to
+other bases. They asked for an improved bound. Madhusudan, Nowotka,
+Rajasekaran and Shallit \cite{MNRS} had proved \(W_2(2)=4\).
+
+\begin{theorem}\label{main}
+For every pair of integers \(b,k\ge2\), we have \(W_b(k)=b^{k-1}+k\).
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+Take any \(T=b^m\ge4\) and put \(I=[(h-1/2)T^k,hT^k)\).
+No block longer than \(m\)
+can occur, since the smallest contribution at length \(m+1\) is
+\(TP(bT)>hT^k\). With at most \(h+k-1\) terms, at least \(h\) must
+have length \(m\). Otherwise the sum is strictly below
+\((h-1+k/R)T^k\le(h-1/2)T^k\), since a shorter block contributes
+less than \(T^k/R\) and a length-\(m\) block less than \(T^k\).
+
+Reduce modulo \(P(T)\). All length-\(m\) terms disappear. At most
+\(k-1\) shorter blocks remain. Pad their list with zeros. Each slot
+has \(T/b\) choices, since each positive integer below \(T/b\) determines
+one shorter block. Thus the sums in \(I\) occupy at most
+\(C=(T/b)^{k-1}\) residue classes.
+
+Now consider the \(C+1\) multiples of \(g\)
+\[
+ N_j=h(T^k-1)-jg,\qquad 0\le j\le C.
+\]
+Indeed \(g\mid b^k-1\), so \(g\mid T^k-1\). Since \(g\le k\le h\),
+we have \(gC\le hC=T^{k-1}<P(T)\), giving distinct residues.
+Also \(h+gC\le2T^{k-1}\le T^k/2\), so all the \(N_j\) lie in \(I\).
+At least one is missed for each such \(m\).
+\end{proof}
+
+For example, for binary cubes with \(T=8\) we have
+\[
+ N_{13}=2031=7+2\cdot63+2\cdot438+2\cdot511.
+\]
+Six terms cannot suffice. The residue \(2031\bmod 73=60\) is not a sum
+modulo \(P(8)=73\) of two elements of \(\{0,7,42,63\}\).
+
+\newpage
+\section{The choice of block lengths}
+We use the Vandermonde representation of \cite{KSS}. The essential
+choice is to keep \(k-1\) consecutive short lengths and add two long
+ones. One linear combination of the two long columns cancels the top
+power and leaves successively larger entries in all other rows.
+This allows a single real parameter to control \(k-1\) rounding errors.
+
+Fix \(p=b^r\) with \(r\ge d\). Choose \(Q=b^L\), where \(L\) is large and
+\(L\equiv-1\pmod{kr}\). For \(D=b^n\), \(n\ge1\), use the \(k+1\) scales
+\[
+ Dq_i,\qquad q=\big((b^i)_{0\le i<d},Q,pQ\big).
+\]
+All constants below may depend on \(b,k,p\). Dependence on \(Q\) is
+indicated separately. We write
+\[
+ v(x)=(1,x,\ldots,x^d)\T,\qquad V=\big[v(q_i)\big]_{i=0}^{k}.
+\]
+Thus the row of block factors is \(v(D)\T V\). We call \(Vx\) the
+moment vector of a coefficient vector \(x\).
+
+\begin{lemma}\label{arithmetic}
+The gcd of the \(P(Dq_i)\) divides \(g\). Moreover, there is a positive
+integer \(\Delta\), independent of \(Q,D\), such that
+\(\Delta\Z^k\subseteq V\Z^{k+1}\).
+\end{lemma}
+\begin{proof}
+Write \(G=\gcd_i P(Dq_i)\). Each factor is \(1\) modulo \(b\), so
+\(b\) is a unit modulo \(G\). From \((x-1)P(x)=x^k-1\) we get
+\((Dq_i)^k\equiv1\pmod G\). Taking ratios at the nodes \(1,Q,pQ\)
+gives
+\[
+ (b^k)^L\equiv (b^k)^r\equiv1\pmod G.
+\]
+Since \(\gcd(L,r)=1\), we have \(b^k\equiv1\pmod G\).
+The exponents \(n,\ldots,n+d-1,n+L\) cover all residues modulo \(k\).
+Those congruent to zero and one give \(G\mid P(1)=k\) and \(G\mid P(b)\).
+
+For the second assertion, set
+\(F(X)=\prod_{0\le i<d}(X-b^i)\), and let \(S\) be the Vandermonde
+determinant of the short nodes. The minors using all short nodes
+and either long node are \(SF(Q)\) and \(SF(pQ)\).
+The roots of \(F(X)\) are at least one, whereas those of \(F(pX)\)
+are less than one because \(p>b^{d-1}\). Polynomial B\'ezout over
+\(\mathbb Q\), followed by clearing denominators, gives
+\[
+ A(X)SF(X)+B(X)SF(pX)=\Delta
+\]
+for \(A,B\in\Z[X]\) and a positive integer \(\Delta\).
+Each minor times \(\Z^k\) lies in \(V\Z^{k+1}\) by the adjugate
+identity. Evaluate at \(Q\) to conclude.
+\end{proof}
+
+\begin{lemma}\label{real}
+The matrix \(V\) has a real right inverse bounded uniformly for large \(Q\).
+\end{lemma}
+\begin{proof}
+Use the first \(k\) columns. The inverse rows are the coefficient vectors
+of the Lagrange interpolation polynomials. Each short-node polynomial
+acquires just the factor \((x-Q)/(b^i-Q)\) upon adjoining \(Q\).
+Its coefficients remain bounded, as do those of \(F(x)/F(Q)\) at the
+new node. Append a zero row to the inverse.
+\end{proof}
+
+\newpage
+\section{Rounding the coefficients}
+\begin{lemma}\label{round}
+Given \(\epsilon>0\), take \(Q\) sufficiently large as in Section 2,
+then \(D\) sufficiently large. If \(N\in g\Z\) and \(y\in\R^{k+1}\)
+satisfies \(v(D)\T Vy=N\), there exists \(x\in\Z^{k+1}\) with
+\[
+ v(D)\T Vx=N,\qquad |x_i-y_i|<\epsilon Dq_i\quad(0\le i\le k).
+\]
+The choices of \(Q,D\) are uniform in \(N,y\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{arithmetic} and integer B\'ezout, the sum equation has
+an integral solution \(x_0\) with unrestricted signs. Let \(e_j\) be
+the standard coordinate vectors of \(\R^k\), numbered from zero.
+The \(d\) vectors \(De_j-e_{j+1}\), \(0\le j<d\), are independent
+and annihilated by \(v(D)\T\). Hence for real \(\theta_j\) we have
+\begin{equation}\label{eq:target}
+ V(y-x_0)=\Delta\sum_{j=0}^{d-1}\theta_j(De_j-e_{j+1}).
+\end{equation}
+We shall replace the \(\theta_j\) by integers, using the two long
+coordinates to compensate for the change. Put
+\[
+ w=p^d v(Q)-v(pQ),\qquad w_j=(p^d-p^j)Q^j.
+\]
+Here \(w_d=0\) and \(w_j>0\) for \(j<d\).
+
+Start with \(u=0\). For \(j=0,\ldots,d-1\) in turn, choose an integer
+\(m_j\) nearest to \(\theta_j-uw_j\), then reset \(u\) to
+\((\theta_j-m_j)/w_j\). This changes \(u\) by at most \(1/(2w_j)\).
+Consequently the final \(u\) satisfies \(|u|\le1\) for \(Q\ge2\), and
+\[
+ |\theta_j-m_j-uw_j|
+ \le\sum_{\ell=j+1}^{d-1}\frac{w_j}{2w_\ell}
+ \le\sum_{s\ge1}Q^{-s}=\frac1{Q-1}.
+\]
+Indeed \((p^d-p^j)/(p^d-p^\ell)\le2\) when \(j<\ell<d\).
+In particular \(|\theta_j-m_j|\le w_j+1\), uniformly in the initial
+solution and the target.
+
+Define
+\[
+ z=Vx_0+\Delta\sum_{j=0}^{d-1}m_j(De_j-e_{j+1}).
+\]
+Lemma~\ref{arithmetic} gives an integral preimage of \(z\), and
+\(v(D)\T z=N\). Subtract \(\Delta Du(p^d,-1)\) from the last two
+coordinates of \(y\) to form \(y'\). By \eqref{eq:target} and \(w_d=0\),
+\[
+ Vy'-z=\Delta D\sum_{j=0}^{d-1}(\theta_j-m_j-uw_j)e_j
+       -\Delta\sum_{j=0}^{d-1}(\theta_j-m_j)e_{j+1}.
+\]
+The right side is \(O(D/Q)+O_Q(1)\) in maximum norm.
+Lemma~\ref{real} therefore gives a real preimage of \(z\) within this
+distance of \(y'\). All real preimages form a line through an integral
+point with a nonzero integral direction depending only on \(V\),
+obtained by clearing denominators in a rational null vector.
+Rounding the parameter on that line costs \(O_Q(1)\) more.
+
+The initial change of \(O(D)\) affected only scales at least \(DQ\).
+All other scales are at least \(D\). The final error divided by each
+respective scale is thus \(O(1/Q)+O_Q(1/D)\), proving the claim.
+\end{proof}
+
+\newpage
+\section{Covering successive scales}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Put \(p_0=b^d\), \(a=p_0^{-k}\) and \(\epsilon=a/(100R)\).
+Use the two choices \(p=p_0\) and \(p=b^2p_0\).
+For each choose a sufficiently large admissible \(Q\), fixed from now on.
+Write \(T=DpQ\). Every sufficiently large power \(T=b^m\) occurs for
+both choices, since we may take \(n=m-r-L\).
+
+At each of the \(k\) smaller scales set the coefficient equal to three
+quarters of that scale. Vary the coefficient at \(T\) over
+\[
+ [(1/b+2\epsilon)T,\ (h-2\epsilon)T].
+\]
+This produces an interval of real sums. For each multiple of \(g\) in
+it, apply Lemma~\ref{round}. The smaller coefficients each give one
+legal block. The largest lies in \([T/b,h(T-1)]\) once
+\(\epsilon T\ge h\). It is therefore a sum of at most \(h\) legal
+block values. Indeed, sums of \(j\) integers from \([T/b,T-1]\) fill
+the integer interval \([jT/b,j(T-1)]\), and successive intervals have
+no integer gaps because \((j+1)T/b\le j(T-1)+1\) for \(j\ge1\).
+The total cost is at most \(h+k\) repetitions.
+
+It remains to show that the intervals leave no gaps. Dividing by \(T^k\)
+and using \(xP(x)\sim x^k\), their endpoints for fixed \(p,Q\) tend as
+\(T\to\infty\) to those of
+\[
+ [1/b+2\epsilon+s,\ h-2\epsilon+s],\qquad
+ s=\frac34\left(p^{-k}+\sum_{i=0}^{d-1}
+                       \left(\frac{b^i}{pQ}\right)^k\right).
+\]
+As \(Q\) grows, the two shifts tend to \(3a/4\) and \(3a/(4R^2)\).
+The resulting intervals overlap strictly since \(a\le1/4\) and \(h\ge2\).
+The larger right endpoint also exceeds \(R\) times the smaller left
+endpoint, since \(R/b=h\) and
+\[
+ \frac{3a}{4}(1-1/R)>2(R+1)\epsilon.
+\]
+Both inequalities are strict. We may thus fix the two \(Q\)'s large
+enough for these overlaps and Lemma~\ref{round}, then take \(T\)
+sufficiently large. Since \((bT)^k=RT^k\), this covers a ray.
+\end{proof}
+
+In particular \(W_2(3)=7\). The proof gives no small threshold for seven
+binary cubes. Determining the exact exceptions for nine cubes
+(Conjecture~16 in the preprint of \cite{KSS}) requires a separate argument.
+
+The proof above does not rely on a computer calculation.
+
+\paragraph{Research roles and AI disclosure.}
+Baris Ari directed the research through BarisLabs and selected this result
+for publication. OpenAI Codex agents developed the mathematical argument,
+wrote the manuscript and Lean proof, and checked them, including
+independent AI agent review.
+Original text is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+where BarisLabs controls the rights.
+
+\begin{thebibliography}{9}\small
+\bibitem{KSS}
+D.~M. Kane, C.~Sanna and J.~Shallit.
+Waring's theorem for binary powers.
+\emph{Combinatorica} \textbf{39} (2019), 1335--1350.
+\href{https://doi.org/10.1007/s00493-019-3933-3}{doi:10.1007/s00493-019-3933-3}.
+Preprint \href{https://arxiv.org/abs/1801.04483v1}{arXiv:1801.04483v1}.
+\bibitem{MNRS}
+P.~Madhusudan, D.~Nowotka, A.~Rajasekaran and J.~Shallit.
+Lagrange's theorem for binary squares.
+In \emph{43rd International Symposium on Mathematical Foundations of
+Computer Science}, LIPIcs \textbf{117} (2018), 18:1--18:14.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2018.18}{doi:10.4230/LIPIcs.MFCS.2018.18}.
+\end{thebibliography}
+\end{document}

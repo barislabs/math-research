@@ -1,6 +1,52 @@
-# How to verify version 1.0.0
+# How to verify version 1.1.0
 
-## Formal proof scope
+Install Git, [Elan](https://github.com/leanprover/elan) and Python 3.10 or later.
+Use the tag to reproduce this exact release.
+
+```sh
+git clone --branch v1.1.0 https://github.com/barislabs/math-research.git
+cd math-research
+lake exe cache get
+python verify_release.py --jobs 5
+```
+
+Lower `--jobs` to 1 if memory is limited. Keep the original line endings.
+The [runner](verify_release.py) checks the [102 source hashes](checks/lean-1.1.sha256)
+before compiling the proofs. It uses Lean 4.33.1
+(`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and
+[Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474).
+The [Lake manifest](lake-manifest.json) pins transitive dependencies.
+The release replay used this checkout's Lake configuration and cached dependencies.
+A fresh dependency download on a second machine remains untested.
+
+| Guide and formal entry point | Required axiom reports |
+| --- | --- |
+| [Problem 34](problem-34/README.md) · [Complete.lean](Problem34/Complete.lean) | 268 including `problem34_published_iff`, `problem34_theta_iff` and `problem34_limit_classification` in `Problem34` |
+| [Waring](waring/README.md) · [ExactOrder.lean](Proofs/ExactOrder.lean) | 29 including `AllBasesWaring.exactOrder` |
+| [Three binary squares](three-squares/README.md) · [Three.lean](Proofs/Three.lean) | 6 including `BinarySquares.mfcs_conjecture_13` |
+
+All three PASS lines and a zero exit status are required. The runner treats
+warnings as errors and permits only `propext`, `Classical.choice` and `Quot.sound`
+in axiom reports. It builds all 100 Problem 34 modules in a fresh temporary
+directory. [Problem34/Diagonal.lean](Problem34/Diagonal.lean) is byte-identical
+to [the earlier standalone file](Proofs/Diagonal.lean) so both import layouts work.
+The other two proofs compile separately.
+
+Lean checks the formal statements. The papers and the correspondence with
+the original questions were checked by AI agents. To inspect the papers,
+compare the PDFs with the adjacent TeX sources, or run `tectonic waring.tex`
+and `tectonic three-squares.tex` from their respective directories.
+PDF bytes may vary with the build environment.
+
+The [release](https://github.com/barislabs/math-research/releases/tag/v1.1.0)
+provides `SHA256SUMS.txt` covering every tracked file, including both PDFs.
+Save it in the repository root and run `sha256sum -c SHA256SUMS.txt` with GNU
+coreutils. Each standalone paper download has the same bytes as the PDF in
+its corresponding directory.
+
+## Earlier checks from version 1.0.0
+
+### Formal proof scope
 
 | File and public theorem | What Lean checks |
 | --- | --- |
@@ -20,7 +66,7 @@ The original build used the Mathlib environment of
 A separate replay used this repository’s Lake configuration with the existing
 pinned dependency cache. A fresh download on a separate machine remains untested.
 
-## Commands
+### Commands
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.10 or later.
 Run these commands from the repository root.
@@ -42,7 +88,7 @@ audited in the diagonal proof. Lean file SHA-256 values follow.
 f2e289b8a13ee4eac4e37bf563fa9ed8ea444cb75e61fe13a6f5c65826703a6b  Proofs/Diagonal.lean
 ```
 
-## Computational checks
+### Computational checks
 
 Run a single group with `python check.py nine-bases`, `python check.py perfect-powers`
 or `python check.py compositions`. The latter runs two independent implementations

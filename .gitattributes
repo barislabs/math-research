@@ -1,1 +1,5 @@
 * text=auto eol=lf
+# Preserve the byte-for-byte reviewed sources, including mixed line endings.
+Problem34/*.lean -text
+Proofs/Three.lean -text
+*.pdf binary

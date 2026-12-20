@@ -3,8 +3,18 @@
 ## Project and process
 
 Baris Ari · BarisLabs maintains this repository. BarisLabs is Baris Ari’s
-independent research and open-source initiative. Baris set the research goals,
-reviewed these results and approved their publication.
+independent research and open-source initiative. Baris set the research goals
+and approved publication. The original v1.0.0 record also credits him with
+reviewing those earlier results.
+
+For v1.1.0, Baris directed the use of OpenAI Codex agents to investigate
+these problems as part of his work on guiding and evaluating AI agents.
+Agents searched the literature, developed the mathematics, wrote the proofs
+in Lean, wrote the papers and guides, ran the checks and prepared the release.
+Separate agents checked the arguments and formal statements. Human mathematical
+review, external endorsement and priority are unconfirmed.
+
+### Roles in the earlier v1.0.0 release
 
 AI agents by Baris Ari worked in Codex. The coordinating agent developed
 arguments including the logarithmic exponent and the forest counting method.
@@ -22,6 +32,14 @@ project. It does not assert sole personal authorship of the mathematics.
   refuted the general estimate for pairs. [Ford](https://arxiv.org/abs/math/0401223)
   and [Koukoulopoulos](https://arxiv.org/abs/0809.1072) obtained related exponents
   for multiplication tables.
+  The [full classification](problem-34/README.md) credits the stronger
+  pair asymptotics and the prior Google DeepMind formalisation.
+- [Kane, Sanna and Shallit](https://doi.org/10.1007/s00493-019-3933-3)
+  developed the Waring approach for repeated digit blocks, including the
+  common divisor and the Vandermonde argument. See the [Waring note](waring/README.md).
+- [Madhusudan, Nowotka, Rajasekaran and Shallit](https://doi.org/10.4230/LIPIcs.MFCS.2018.18)
+  established the binary square order of four, posed Conjecture 13 and
+  introduced the modulus argument used in the [density proof](three-squares/README.md).
 - [Borade and Mayle](https://cs.uwaterloo.ca/journals/JIS/VOL24/Mayle/mayle3.pdf#page=10)
   conjectured the nine bases and gave partial results.
   [Kiri8128](https://kiri8128.hatenablog.com/entry/2025/09/09/225217) gave the
@@ -38,7 +56,7 @@ project. It does not assert sole personal authorship of the mathematics.
 ## Licences
 
 Original Lean and Python code in this release is available under the
-[Apache License 2.0](LICENSE). Original explanatory text and research notes
+[Apache License 2.0](LICENSE). Original explanatory text, research notes and papers
 are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 to the extent that the project controls the applicable rights. Attribute the
 project as Baris Ari · BarisLabs, link the release and indicate changes.

@@ -1,0 +1,13 @@
+import Problem34.FiniteCertificate
+
+namespace Problem34
+
+set_option exponentiation.threshold 2500 in
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+/-- The kernel checks all candidate factor counts at gaps 2 through 80. -/
+theorem finiteRowsCheck_2_80 : finiteRowsCheck 2 80 = true := by decide +kernel
+
+end Problem34
+
+#print axioms Problem34.finiteRowsCheck_2_80

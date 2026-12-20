@@ -4,7 +4,17 @@
 
 Research notes, Lean 4 proofs and reproducible computations in number theory and combinatorics.
 
-| Question | Result in this release | How to check it |
+## [Version 1.1.0](https://github.com/barislabs/math-research/releases/tag/v1.1.0)
+
+| Question | Result | Proof |
+| --- | --- | --- |
+| [Perfect powers, Problem 34](problem-34/README.md) | For fixed $1<k<d$, the proposed deletion order $n^{k/d}$ holds exactly for $(k,d)=(2,3)$, under both rules for repeated factors. The proof classifies the normalised limits in all cases. | [Lean](Problem34/Complete.lean) |
+| [How many repeated digit blocks suffice?](waring/README.md) | For $b,k\ge2$, the least eventual bound is $b^{k-1}+k$ for sums of $k$-fold repetitions in base $b$, on multiples of the common gcd. | [Paper](waring/waring.pdf) · [Lean](Proofs/ExactOrder.lean) |
+| [Three binary squares, MFCS 2018 Conjecture 13](three-squares/README.md) | Their sums have lower asymptotic density at most $5/6$, strictly below $9/10$. | [Paper](three-squares/three-squares.pdf) · [Lean](Proofs/Three.lean) |
+
+## [Version 1.0.0](https://github.com/barislabs/math-research/releases/tag/v1.0.0)
+
+| Question | Earlier result | How to check it |
 | --- | --- | --- |
 | [How many deletions prevent perfect powers?](perfect-powers/README.md) | For every fixed $d \ge 4$ with $d-1$ factors, the proposed lower bound fails. We determine the logarithmic exponent up to powers of $\log\log n$. | [Written proof](perfect-powers/Sharp.md) · [Lean disproof](Proofs/Diagonal.lean) |
 | [Which bases limit repeated final digits of squares?](nine-bases/README.md) | The nine bases conjectured by Borade and Mayle are exactly the exceptions. | [Short proof](nine-bases/README.md) · [Lean classification](Proofs/BoradeMayle.lean) |
@@ -18,33 +28,29 @@ limit. The [classification](nine-bases/README.md) explains every base in one arg
 
 ## Reproduce the results
 
-With Python 3.10 or later, run the numerical checks without installing any packages.
-
-```sh
-python check.py python
-```
-
-With [Elan](https://github.com/leanprover/elan) installed, run the formal checks
-from the repository root. Lake fetches the pinned dependencies.
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3.10 or later.
+From the repository root, check the three v1.1.0 proofs with
 
 ```sh
 lake exe cache get
-python check.py lean
+python verify_release.py --jobs 5
 ```
 
-[Verification details](VERIFICATION.md) describe the exact statements, versions,
-checksums and the boundary between the written and formal proofs. The stronger
-quantitative perfect-power estimate and the composition results are written mathematics.
+Use a smaller value of `--jobs` to reduce memory use. The [verification guide](VERIFICATION.md)
+explains the checksums and proof scope. Run `python check.py lean` and
+`python check.py python` for the earlier results. The logarithmic estimate in
+[Sharp.md](perfect-powers/Sharp.md) and the composition results are written mathematics.
 
 ## Provenance and citation
 
-Baris Ari directed the project, reviewed the results and authorised this release.
-AI agents by Baris Ari carried out the mathematical searches, proof development,
-formalisation, writing and computational checks. Separate AI agents reviewed the
-arguments and Lean files. This is a research software release with accompanying
-notes. It has not undergone external peer review. No claim of priority is made.
+Baris Ari directed the research through BarisLabs, his personal project for
+studying how to guide and check AI agents while contributing to open source
+and science. He authorised publication. OpenAI Codex agents carried out the
+mathematical discovery, proof development, formalisation, writing, testing
+and release preparation. Separate AI agents reviewed the arguments and Lean
+files. No external human review, endorsement or priority is claimed.
 
 Use [CITATION.cff](CITATION.cff) for the software. To cite a specific result, include
-the title of the note, the [v1.0.0 release](https://github.com/barislabs/math-research/releases/tag/v1.0.0)
+the title of the note, the release version
 and the path to the proof. [Credits and licensing](CREDITS.md) list the earlier work,
 the roles of the contributors and the licence for each kind of material.
