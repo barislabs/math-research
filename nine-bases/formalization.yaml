@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: Repeated final digits of squares in nine exceptional bases
+  description: For integer bases at least two, the lengths of constant nonzero suffixes of squares
+    are bounded exactly in bases 2, 4, 6, 10, 12, 20, 28, 42 and 60. The proof includes the coprime
+    interval estimate.
+  authors:
+  - Baris Ari
+  responsible_maintainers:
+  - Baris Ari
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A63
+  - 11A07
+sources:
+- title: Repeated final digits of squares in nine exceptional bases
+  type: other
+  id: https://github.com/barislabs/math-research/tree/a92ab57ae5aa66cd5746835c7c2ce69e50880b37/nine-bases
+  relationship: formalizes
+  note: For integer bases at least two, the lengths of constant nonzero suffixes of squares are
+    bounded exactly in bases 2, 4, 6, 10, 12, 20, 28, 42 and 60. The proof includes the coprime
+    interval estimate.
+- title: Borade and Mayle, Section 6
+  type: paper
+  id: https://cs.uwaterloo.ca/journals/JIS/VOL24/Mayle/mayle3.pdf#page=10
+  relationship: background
+  note: The source question and its original formulation.
+- title: Kiri8128, local criteria and interval argument
+  type: other
+  id: https://kiri8128.hatenablog.com/entry/2025/09/09/225217
+  relationship: background
+  note: The same list of bases appears here. Footnote 4 discusses the coprimality issue for composite
+    odd parts.
+related_formalizations:
+- id: https://github.com/barislabs/math-research/tree/a92ab57ae5aa66cd5746835c7c2ce69e50880b37/Proofs
+  relationship: adapts
+  note: Port of the BarisLabs proof to Lean 4.36.0. The development includes the proof itself.
+status:
+  scope: For integer bases at least two, the lengths of constant nonzero suffixes of squares are
+    bounded exactly in bases 2, 4, 6, 10, 12, 20, 28, 42 and 60. The proof includes the coprime
+    interval estimate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Sol
+    - OpenAI GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: Lean, Mathlib, scripted checks, separate development and review agents
+    cost:
+      wall_time: Not tracked across sessions
+      spend_usd: Not tracked
+      hardware: Local machine and hosted model inference
+    prompting_notes: Preserve the released theorem, port the proof to the supported toolchain and
+      compare the statement independently.
+  spend_usd: Not tracked
+  notes: Baris Ari directed this project through BarisLabs. OpenAI Codex agents developed the proof,
+    wrote Lean code and prepared the port. Model names describe the port and its review. No personal
+    human verification of the proof is claimed.
+fidelity:
+  divergences: The selected statements cover the claims described in scope. No priority claim or
+    assertion of human review is made.
+review:
+  status: AI-assisted internal review
+  reviewers:
+  - OpenAI Codex agents
+  notes: An independent AI agent reviewed the port against the released proof. The selected statements passed the Lean axiom audit, local Comparator and con-ron. No human peer review claimed.
+alignment:
+  namespace: Repdigits
+  statements:
+  - source: Repeated final digits of squares in nine exceptional bases
+    lean: Repdigits.classification
+    module: Solution
+    status: proved
+    note: Borade and Mayle, Section 6
+
