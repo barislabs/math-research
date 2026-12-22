@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: Estimating representations by four binary squares
+  description: The ratios of the fast estimates to the corresponding counts tend to one, for ordered
+    and nondecreasing representations. The count is over binary words formed by repeating a block,
+    including the value zero.
+  authors:
+  - Baris Ari
+  responsible_maintainers:
+  - Baris Ari
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11P05
+  - 11A63
+sources:
+- title: Estimating representations by four binary squares
+  type: other
+  id: https://github.com/barislabs/math-research/tree/a92ab57ae5aa66cd5746835c7c2ce69e50880b37/four-squares
+  relationship: formalizes
+  note: The ratios of the fast estimates to the corresponding counts tend to one, for ordered and
+    nondecreasing representations. The count is over binary words formed by repeating a block, including
+    the value zero.
+- title: Madhusudan, Nowotka, Rajasekaran and Shallit, MFCS 2018, question after Conjecture 14
+  type: paper
+  id: https://doi.org/10.4230/LIPIcs.MFCS.2018.18
+  relationship: background
+  note: The source question and its original formulation.
+related_formalizations:
+- id: https://github.com/barislabs/math-research/tree/a92ab57ae5aa66cd5746835c7c2ce69e50880b37/Proofs
+  relationship: adapts
+  note: Port of the BarisLabs proof to Lean 4.36.0. The development includes the proof itself.
+status:
+  scope: With m equal to cutoff N, the absolute errors are at most 480 m 2^m for ordered counts and 20 m 2^m for nondecreasing counts. The ratios of the fast estimates to the corresponding counts tend to one, for ordered and
+    nondecreasing representations. The count is over binary words formed by repeating a block, including
+    the value zero.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Sol
+    - OpenAI GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: Lean, Mathlib, scripted checks, separate development and review agents
+    cost:
+      wall_time: Not tracked across sessions
+      spend_usd: Not tracked
+      hardware: Local machine and hosted model inference
+    prompting_notes: Preserve the released theorem, port the proof to the supported toolchain and
+      compare the statement independently.
+  spend_usd: Not tracked
+  notes: Baris Ari directed this project through BarisLabs. OpenAI Codex agents developed the proof,
+    wrote Lean code and prepared the port. Model names describe the port and its review. No personal
+    human verification of the proof is claimed.
+fidelity:
+  divergences: The targets exclude separate written claims about running time and growth rates. No priority claim or
+    assertion of human review is made.
+review:
+  status: AI-assisted internal review
+  reviewers:
+  - OpenAI Codex agents
+  notes: An independent AI agent reviewed the port against the released proof. The selected statements passed the Lean axiom audit, local Comparator and con-ron. No human peer review claimed.
+alignment:
+  namespace: BinarySquares.Line
+  statements:
+  - source: Estimating representations by four binary squares
+    lean: BinarySquares.Line.fast_error
+    module: Solution
+    status: proved
+    note: Madhusudan, Nowotka, Rajasekaran and Shallit, MFCS 2018, question after Conjecture 14
+  - source: Estimating representations by four binary squares
+    lean: BinarySquares.Line.fast_limit
+    module: Solution
+    status: proved
+    note: Madhusudan, Nowotka, Rajasekaran and Shallit, MFCS 2018, question after Conjecture 14
+
+
