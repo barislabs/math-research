@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Baris Ari (research direction and release curation)},
+  pdftitle={Pointwise estimates for sums of four binary squares}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\len}{\operatorname{len}}
+
+\title{Pointwise estimates for sums of four binary squares}
+\author{Baris Ari\\\small Research direction and release curation \(\cdot\) BarisLabs}
+\date{\small \href{https://github.com/barislabs/math-research/releases/tag/v1.2.0}
+  {BarisLabs Math Research, v1.2.0}}
+
+\pagestyle{myheadings}\markright{\small\textit{Four binary squares}}\raggedbottom
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the ordered and unordered counts of representations of
+\(N\) as a sum of four binary squares. Both counts have order \(N\)
+along some sequences and order \(N^{3/2}\) along others. We count
+exactly the representations in which at least three summands share
+the greatest block width. The remaining counts are of order \(N\)
+as \(N\) grows.
+A rational sum of interval lengths estimates this remainder in the
+ordered case, and one twenty-fourth of that sum does so in the unordered
+case. Both absolute errors are \(O(\sqrt N\log N)\). The resulting
+estimates have vanishing relative error along the full sequence of
+targets and can be evaluated in polynomial time in the bit length of
+\(N\). Lean verifies the executable formulas, error bounds and limits.
+\end{abstract}
+
+A positive binary square is the integer obtained by writing a binary
+word beginning with \(1\) twice in succession. For instance,
+\(45=(101101)_2\) repeats the word \(101\). For a word of width
+\(m\ge1\), write \(D=2^m\). Its block coefficient \(x\) is an integer in
+\([D/2,D)\), and the square is \((D+1)x\). For the square \(0\) we set
+both width and coefficient to zero. A coefficient determines its square, since
+the binary length of a positive coefficient determines its width.
+Ordering the squares by value also orders them by width.
+
+Let \(R(N)\) count ordered quadruples of binary squares with sum \(N\),
+and let \(U(N)\) count the nondecreasing quadruples. Both allow zero
+and repetitions. For example, the two nondecreasing quadruples at
+\(N=30\) are \((0,0,15,15)\) and \((0,10,10,10)\), with six and four
+orders respectively. Madhusudan, Nowotka, Rajasekaran and Shallit
+ask for estimates for these counts after Conjecture~14 of their MFCS
+paper~\cite[p.~18:13]{mfcs}. Their existence theorem ensures at least
+one representation for every \(N>686\). Jeffrey Shallit contributed the two
+sequence entries, A290335 and A298731~\cite{ordered,unordered}.
+
+Call a quadruple \emph{exceptional} if at least three summands have
+the greatest width. This includes the all-zero quadruple. Let \(E_R(N)\)
+and \(E_U(N)\) count the exceptional quadruples in the two conventions.
+Write \(R_0=R-E_R\) and \(U_0=U-E_U\) for the counts of the retained
+quadruples. For \(N>0\) put
+\(M=\lfloor\log_4(2N)\rfloor\), and for \(N=0\) put \(M=0\).
+Write \(K=2^M\). Every positive summand of width \(m\) is at least
+\(4^m/2\), so \(m\le M\).
+
+\begin{theorem}\label{thm:main}
+The rational-valued function \(F\) defined by the
+finite sum~\eqref{eq:F} satisfies, for every \(N\ge0\),
+\[
+ \bigl|R(N)-(E_R(N)+F(N))\bigr|\le480MK,\qquad
+ \bigl|U(N)-(E_U(N)+F(N)/24)\bigr|\le20MK .
+\]
+Section~\ref{sec:exceptions} gives \(E_R,E_U\) explicitly. Both
+estimates divided by their respective counts tend to \(1\) as
+\(N\to\infty\), as do \(F/R_0\) and \(F/(24U_0)\).
+The formulas can be evaluated exactly in polynomial time in the
+bit length of \(N\).
+\end{theorem}
+
+In an exceptional quadruple, the terms at the greatest width share
+a divisor. This can give many representations at some targets.
+For the remaining positive quadruples, fixing the widths, the
+shortest coefficient and an integer carry leaves one free coefficient.
+An interval length estimates its number of admissible values. Zero
+and repeated values account for the adjustment to the error bounds.
+
+\section{Three or four summands of greatest width}\label{sec:exceptions}
+
+For \(N=0\) set \(E_R=E_U=1\). For \(1\le N<4\) set
+\(E_R=E_U=0\). For \(N\ge4\), the only possible greatest width in an
+exceptional tuple is \(m=\lfloor\log_4N\rfloor\). In fact, at scale
+\(D=2^m\) two terms of width \(m\) already sum to at least \(D^2\),
+and each term is at most \(D^2-1\). Thus \(D^2\le N<4D^2\).
+
+Set \(A=D+1\). Let \(Y_m\) consist of the binary squares of width less
+than \(m\) that are congruent to \(N\) modulo \(A\). Include zero
+if \(A\mid N\). Every such square is less than \(D^2/4\le N\).
+For \(1\le j<m\), set \(q=2^{m-j}\). The only possible
+block coefficient \(x\) at width \(j\) satisfies
+\[
+ (q-1)x=qN\bmod A.
+\]
+Here the right-hand side is the least nonnegative residue. Indeed
+\(q(2^j+1)=A+q-1\), the quantity \((q-1)x\) lies in \([0,D)\),
+and \(q\) is coprime to the odd integer \(A\). Check that the quotient
+is integral and in \([2^{j-1},2^j)\). This takes one test per shorter
+width.
+
+Write \(C_h(D,s)\) for the number of ordered \(h\)-tuples of
+coefficients in \([D/2,D)\) with sum \(s\), and \(C_h^*(D,s)\) for the
+nondecreasing count. A nonintegral \(s\) gives zero. The two possibilities
+are four terms of width \(m\) or three such terms and one shorter term.
+The shorter term can occupy any of four positions when order matters.
+Consequently, at the width selected above,
+\begin{align}
+ E_R(N)&=C_4(D,N/A)+4\sum_{z\in Y_m} C_3(D,(N-z)/A),\notag\\
+ E_U(N)&=C_4^*(D,N/A)+\sum_{z\in Y_m} C_3^*(D,(N-z)/A).
+ \label{eq:exceptions}
+\end{align}
+
+For integral \(s\), set \(L=D/2\) and \(k=s-hL\).
+The two counts are the coefficients of \(X^k\) in
+\[
+ (1+X+\cdots+X^{L-1})^h,\qquad
+ G_{h,L}(X)=\prod_{i=1}^{h}\frac{1-X^{L+i-1}}{1-X^i},
+\]
+respectively, with coefficient zero for negative \(k\).
+Subtracting \(L\) from each entry leaves entries in \([0,L)\) and
+proves the ordered formula. For the nondecreasing formula, separate
+the shifted tuples that start with zero
+from tuples whose entries are all positive. Removing the first zero
+or subtracting one from every entry gives the recurrence
+\(G_{h,L}=G_{h-1,L}+X^hG_{h,L-1}\) for \(h\ge1\), \(L\ge2\).
+The product satisfies this recurrence because the two terms on the
+right divided by the product sum to
+\[
+ \frac{(1-X^h)+X^h(1-X^{L-1})}{1-X^{L+h-1}}=1.
+\]
+The empty tuple and the case \(L=1\) both give the polynomial \(1\).
+This is the classical Gaussian polynomial for partitions in a
+rectangle~\cite[\S26.9]{dlmf}.
+
+To extract just one coefficient, write each product as
+\(Q(X)/(1-X^p)^h\), with \(p=1\) for the ordered product and \(p=12\)
+for the nondecreasing product. The ordered numerator is
+\((1-X^L)^h\). In the nondecreasing case replace each
+\((1-X^i)^{-1}\) by
+\((1+X^i+\cdots+X^{12-i})/(1-X^{12})\), valid for \(1\le i\le h\le4\).
+Each numerator \(Q\) is a product of a bounded number of short
+polynomials, independently of \(D\). A term \(Q_eX^e\) contributes
+\(Q_e\binom{r+h-1}{h-1}\) when \(k-e=pr\) for an integer \(r\ge0\),
+and zero otherwise. This follows by expanding \((1-X^p)^{-h}\).
+
+\section{The sum of interval lengths}\label{sec:lines}
+
+Consider positive width patterns \(1\le l\le j\le i\le m\le M\)
+with \(j<m\). Write \(D,I,J,B\) for \(2^m,2^i,2^j,2^l\).
+For such a pattern the number of distinct placements of the four widths
+in labelled positions is
+\(\pi=24/\prod_v n_v!\), where \(n_v\) is the multiplicity of width \(v\).
+Once the widths have been assigned, coefficients in positions of equal
+width are still labelled. Choose a fixed order for the positions at
+each width. Write \(x_1,x_2,x_3,w\) for the coefficients at scales
+\(D,I,J,B\), respectively.
+
+Fix the shortest coefficient \(w\in[B/2,B)\cap\Z\), and set
+\[
+ n=N-(B+1)w,\qquad
+ a=D/J-1,\quad b=I/J-1,\quad g=\gcd(a,b).
+\]
+In particular \(a>0\) and \(0\le b\le a\). The residual equation
+\[
+ (D+1)x_1+(I+1)x_2+(J+1)x_3=n
+\]
+splits into two equations by introducing the integer carry
+\(t=(D/J)x_1+(I/J)x_2+x_3\). With \(S=n-Jt\) and \(f=t-S\)
+they read \(x_1+x_2+x_3=S\) and \(ax_1+bx_2=f\).
+For \(x_2=u\) we obtain
+\[
+ x_1=(f-bu)/a,\qquad x_3=S-x_1-u.
+\]
+Let \(\mathcal I(w,t)\) be the interval of real \(u\) for which
+\(x_1\in[D/2,D)\), \(u\in[I/2,I)\), and \(x_3\in[J/2,J)\).
+Use length zero for an empty interval or a singleton. If either
+eliminated coordinate is constant in \(u\), its test still has a
+strict upper endpoint. Define
+\begin{equation}\label{eq:F}
+ F(N)=
+ \sum_{\substack{1\le l\le j\le i\le m\le M,\ j<m\\
+                  D^2\le2N,\ N<4D^2}}
+ \pi\sum_{w\in[B/2,B)\cap\Z}
+ \ \sum_{\substack{t\in\Z,\ 0\le Jt\le N\\g\mid f}}
+ \frac{g}{a}\,\len\mathcal I(w,t).
+\end{equation}
+Every integral solution of the residual equation has a unique
+carry, and conversely the two carry equations imply the residual
+equation. A nonempty interval gives \(S>0\) and \(0<Jt=n-S<n\le N\).
+Feasible real coefficients also give \(D^2/2\le N<4D^2\). The lower
+bound uses the longest term alone. For the upper bound, \(J,B\le D/2\)
+and \(D\ge4\), so the total is strictly less than
+\(2D(D+1)+D(D/2+1)=(5/2)D^2+3D<4D^2\).
+At most two values of \(m\) satisfy this scale condition.
+
+\subsection*{Error for positive ordered quadruples}
+
+For each \(w,t\), the congruence \(bu\equiv f\pmod a\) is equivalent
+to integrality of \(x_1,x_3\) when \(u\) is integral. If \(g\nmid f\)
+there is no solution. Otherwise the admissible \(u\) form one
+arithmetic progression of step \(a/g\) intersected with
+\(\mathcal I(w,t)\). For a bounded interval and a progression of step
+\(s>0\), the count differs from its length divided by \(s\) by at most
+one. This follows by rescaling to integer points on an interval and
+rounding the endpoints, including the possible loss of an endpoint
+when it is integral and excluded.
+
+For fixed \(w\), as feasible real triples vary, \(x_1\) stays in an
+interval of length at most \((I^2+J^2)/(D+1)\le2I\) by the
+three-term sum equation. The sum of the ranges of \(u\) and \(x_3\)
+is at most \(I/2+J/2\le I\). Thus \(S=n-Jt\) stays in an interval
+of length at most \(3I\). There are at most \(1+3I/J\le4I/J\)
+feasible integer carries, including those with singleton intervals.
+With \(B/2\) choices of \(w\), the absolute error per pattern before
+the weight \(\pi\) is at most \(2BI/J\).
+
+Let \(R_+\) count the positive ordered quadruples in \(R_0\).
+Summing the pattern errors over \(l\le j\) costs at most \(4I\), since
+\(\sum_{l=1}^j 2^l\le2J\). The sum over \(j\le i\) gives at most
+\(4mI\), the sum over \(i\le m\) at most \(8mD\).
+Finally \(\sum_{m=1}^M m\,2^m\le2MK\) and \(\pi\le24\) give
+\begin{equation}\label{eq:positive}
+ |R_+(N)-F(N)|\le384MK .
+\end{equation}
+
+\section{Zero and repeated summands}\label{sec:order}
+
+In a retained nondecreasing quadruple \(v_1\le v_2\le v_3\le v_4\),
+put \(j=\operatorname{width}(v_2)<m=\operatorname{width}(v_4)\).
+Write \(x_v\) for the coefficient of a square \(v\). The following
+four cases cover every tuple containing zero or a repeated value.
+In each row the recorded pair determines a known summand and the
+displayed residual sum.
+\[
+\begin{array}{c|c|l}
+ \text{Condition}&\text{Recorded pair}&\text{Residual sum}\\ \hline
+ v_1=0   &(j,x_{v_3})&N-v_3=v_2+v_4\\
+ v_1=v_2 &(j,x_{v_3})&N-v_3=2v_2+v_4\\
+ v_2=v_3 &(j,x_{v_1})&N-v_1=2v_2+v_4\\
+ v_3=v_4 &(j,x_{v_1})&N-v_1=v_2+2v_4
+\end{array}
+\]
+To recover the tuple in any row, write the residual sum as
+\(s=pv_2+qv_4\), and put \(D=2^m\).
+Since \(v_2<D^2/4\) and \(D^2/2\le v_4<D^2\), we have
+\(s\in[D^2/2,2D^2)\) if \(q=1\) and \(s\in[D^2,4D^2)\)
+if \(q=2\). Consecutive scales give disjoint intervals in either
+case, so \(s\) determines \(m\). If \(j=0\), \(v_2=0\).
+Otherwise \(e=2^{m-j}\) gives
+\(es\equiv p(e-1)x_{v_2}\pmod{D+1}\).
+The integer \(p\) is \(1\) or \(2\), hence invertible modulo \(D+1\),
+and \(0\le(e-1)x_{v_2}<D\). The residue determines \(x_{v_2}\),
+then the residual sum gives \(v_4\).
+
+Each row therefore has at most \(MK\) tuples, because \(0\le j<M\)
+and the recorded coefficient is less than \(K\). Every other
+nondecreasing quadruple gives 24 distinct positive ordered quadruples.
+Every nondecreasing quadruple gives at most 24 ordered ones. It follows
+that
+\[
+ R_+\le R_0\le24U_0\le R_++96MK .
+\]
+Together with~\eqref{eq:positive} this gives the two error bounds in
+Theorem~\ref{thm:main}. At \(N=0\) the retained set and line sum are
+empty, so the bounds hold there as well.
+
+\section{Uniform growth of the remaining counts}\label{sec:growth}
+
+We first give a linear upper bound. For a retained nondecreasing tuple
+as above, record
+\((x_{v_3},\,2^j+x_{v_1})\). The leading bit of the second coordinate
+recovers \(j\), hence \(v_1\) and \(v_3\) are known. The residual
+\(N-v_1-v_3=v_2+v_4\) recovers the others by the same argument.
+For \(L_0=\lfloor\sqrt{N/2}\rfloor\), \(v_4\ge2(2^j)^2\) implies
+\(2^j\le L_0\). If \(L_0=0\) there is no such tuple.
+Otherwise the second coordinate is less than \(2L_0\), and
+\(2L_0(x_{v_3}+1)\le N\). For \(x_{v_3}<L_0\) the last inequality
+uses \(2L_0^2\le N\). For \(x_{v_3}\ge L_0\) it follows from
+\(x_{v_3}(x_{v_3}+1)\le v_3\) and \(2v_3\le N\).
+The rectangle contains at most \(2L_0\lfloor N/(2L_0)\rfloor\)
+pairs. Thus \(U_0(N)\le N\) and \(R_0(N)\le24N\).
+
+For the lower bound we construct many tuples of four distinct
+positive binary squares. Assume \(N\ge2^{36}\). Set \(Q=16\).
+Choose a power of two \(D\),
+\(p\in\{2,8\}\), and \(h\in\{1,2\}\), with \(t=N/D^2\) satisfying
+\begin{equation}\label{eq:cover}
+ h/2+6/256+s_p\le t\le h-6/256+s_p,
+ \qquad s_p=3/(4p^2).
+\end{equation}
+In units of \(1/256\) the four intervals are
+\([137,253]\), \([182,298]\), \([265,509]\), and \([310,554]\).
+Successive intervals overlap, and \(4\cdot137\le554\) joins successive
+dyadic scales. Thus a choice exists. Since \(t<3\), we
+must have \(D\ge2^{18}\). Put \(V=D/p\), \(B=V/Q\) and \(r=3-h\).
+These are integral scales \(D>V>B\) with \(B\ge2048\).
+We will use \(h\) summands at \(D\), one at \(V\), and \(r\) at \(B\).
+
+Take real aggregate coefficients \(y=3V/4\), \(z=3rB/4\), and
+solve \((D+1)x+(V+1)y+(B+1)z=N\) for \(x\).
+Using \(y+z<D\) and \(0<t-s_p<3\) gives
+\[
+ 0<t-s_p-x/D
+ =\frac{3r/(4p^2Q^2)+(y+z)/D^2+(t-s_p)/D}{1+1/D}
+ \le 3/2048+4/D<1/512.
+\]
+By~\eqref{eq:cover}, \(x\) lies at least \(11D/512\) from both
+ends of \([hD/2,hD)\).
+
+Choose an integer \(T\equiv N\pmod B\) nearest to \(x+y+z\), and put
+\(\Delta=T-(x+y+z)\), \(W=(N-T)/B\).
+The equations
+\[
+ x'+y'+z'=T,\qquad pQx'+Qy'+z'=W
+\]
+imply the required original sum. First solve over the reals with
+\(z'=z\). Since \(W-(pQx+Qy+z)=-\Delta/B\), the change in \(x\)
+is \(-(Q+1/B)\Delta/((p-1)Q)\). Its magnitude is at most \(17B/32\),
+and the change in \(y\) is at most \(3B/2\), using \(|\Delta|\le B/2\).
+
+Eliminating \(z'\) gives integer coefficients \(pQ-1,Q-1\) of
+greatest common divisor \(\gcd(p-1,15)=1\). Hence there is an
+integer solution, and all integer solutions are spaced along the
+real line by the primitive step \((Q-1,1-pQ,(p-1)Q)\). Taking any
+integer solution as origin, round the parameter of the adjusted real
+solution to the nearest integer. This reaches an integer point
+within \(pQ/2\) in each coordinate. From this point take all steps
+with indices of magnitude at most \(B/(32pQ)\). Every kept point
+differs in each coordinate from the adjusted real solution by at
+most \(pQ/2+B/32\le B/16\).
+
+Since \(B\le D/32\) and \(V=16B\), the resulting \(x',y',z'\) have
+margins in \([hD/2,hD)\), \([V/2,V)\), \([rB/2,rB)\) of at least
+\[
+ 11D/512-19B/32\ge3D/1024,\qquad
+ V/4-25B/16>V/8,\qquad rB/4-B/16,
+\]
+respectively. There are at least \(B/(32pQ)\ge D/2^{19}\) such
+integer triples, since \(2\lfloor u\rfloor+1\ge u\) for \(u\ge0\).
+
+Exactly one scale \(H\) occurs twice. Its aggregate coefficient \(c\)
+is at least \(3D/1024\) from both ends of \([H,2H)\). This was proved
+for \(H=D\). For \(H=B\) the margin is \(7B/16\ge7D/2048\).
+There are \(\min(c-H+1,2H-c-1)\ge3D/1024-1\) ordered ways to split
+\(c\) into two coefficients in \([H/2,H)\). Remove at most one
+equal pair and divide by two. This leaves at least \(D/1024\)
+unordered splittings because \(D\ge2^{18}\).
+All four squares are now positive and distinct. Summing their
+coefficients by width recovers the aggregate triple, so different
+triples or unordered splittings give different nondecreasing quadruples.
+The greatest width occurs at most twice. This yields at least
+\(D^2/2^{29}\ge N/2^{31}\)
+such quadruples for every \(N\ge2^{36}\).
+
+Consequently \(R_0\) and \(U_0\) are of order \(N\) uniformly for
+large \(N\), and \(R,U\) are bounded below by the same linear bound.
+Since \(K\le\sqrt{2N}\) and \(M=O(\log N)\), dividing the error
+bounds by any of the corresponding counts proves the four ratios
+asserted in Theorem~\ref{thm:main}, with relative error
+\(O((\log N)/\sqrt N)\).
+
+The full counts can be much larger. Let \(D\) tend to infinity
+through powers of two and take \(N=3D(D+1)\). The number of ordered
+choices of four coefficients at scale \(D\) is
+\[
+ [X^D]\frac{(1-X^{D/2})^4}{(1-X)^4}
+ =\binom{D+3}{3}-4\binom{D/2+3}{3}+6
+ =D^3/12+O(D^2).
+\]
+Repeated coefficients account for \(O(D^2)\) of these, by fixing
+an equal pair of positions and choosing its common coefficient and
+one other. Thus both full counts
+are of order \(N^{3/2}\) along these targets. For example, at \(D=1024\)
+the target \(N=3{,}148{,}800\) has \(90{,}286{,}915\) ordered
+representations, of which \(89{,}476{,}611\) are exceptional.
+The general upper bound
+of order \(N^{3/2}\) follows also from~\eqref{eq:exceptions}, since
+the all-equal-width case costs \(O(D^3)\) and the shorter terms cost
+\(O(D^2\log D)\). Both counts take values of order \(N\) infinitely
+often. There are \(O(\sqrt X)\) binary squares at most \(X\), since
+each positive square with coefficient \(x\) exceeds \(x^2\). Hence
+\(\sum_{N\le X} R(N)=O(X^2)\), which gives some \(N\in[X/2,X]\)
+with \(R(N)=O(X)\) for arbitrarily large \(X\).
+
+\section{Evaluation in polynomial bit time}\label{sec:evaluation}
+
+Section~\ref{sec:exceptions} gives \(E_R,E_U\) using
+\(O(\log(N+2))\) short coefficient evaluations. To compute \(F\),
+first fix a width pattern. Its interval \(\mathcal I(w,t)\) has
+a bounded number of affine lower and upper bounds in \(w,t\).
+For an eliminated coordinate constant in \(u\), impose its
+half-open test directly on \(w,t\). Otherwise one lower and one
+upper endpoint describe that coordinate's constraint. Together
+with \([I/2,I)\) this gives at most three of each kind. The length
+is the positive part of the least upper endpoint minus the greatest
+lower endpoint. Partition by which pair gives these endpoints,
+using a fixed tie order, and retain positive lengths. This gives
+at most nine regions specified by rational affine inequalities,
+each with an affine weight.
+
+The congruence \(g\mid f\) is
+\[
+ (J+1)t+(B+1)w\equiv N\pmod g.
+\]
+Put \(d=\gcd(J+1,g)\) and \(e=\gcd(B+1,d)\).
+First solve \((B+1)w\equiv N\pmod d\). There are no solutions if
+\(e\nmid N\). Otherwise write \(w=w_0+(d/e)r\) for its single
+progression. Substitute into the original congruence, divide by
+\(d\) and invert \((J+1)/d\) modulo \(g/d\). This gives
+\(t=t_0+t_1 r+(g/d)s\) with \(r,s\in\Z\).
+For modulus one use residue zero. These equations parametrise
+the permitted integer pairs uniquely.
+
+Clear denominators in the region inequalities. Strict bounds
+on integer affine expressions become weak bounds shifted by one.
+The feasible coordinates are bounded by the original box for
+\(w,t\). Apply constraints on \(r\) alone first. For each row \(r\),
+select the greatest lower bound and least upper bound on \(s\).
+Splitting the range of \(r\) at their affine crossings gives
+a bounded number of intervals on which the
+real endpoints are two fixed affine functions \(L(r),U(r)\).
+Impose \(L(r)\le U(r)\), with each endpoint row assigned once.
+The integer limits are \(\lceil L(r)\rceil,\lfloor U(r)\rfloor\).
+If a real fibre contains no integer, the upper integer limit equals
+the lower limit minus one. The usual formulas for summing an
+affine function over \(s\) give zero in that case as well.
+These formulas are differences of two affine sums with the upper
+endpoint and the lower endpoint minus one, so no product of
+distinct floors occurs. After shifting the row range to start at
+zero and negating floors for ceilings, the nonpolynomial sums
+needed are the three moments
+\[
+ \sum_{r=0}^{n-1} P(r),\qquad
+ \sum_{r=0}^{n-1} rP(r),\qquad
+ \sum_{r=0}^{n-1} P(r)^2,\qquad
+ P(r)=\left\lfloor\frac{\alpha r+\beta}{c}\right\rfloor,\quad c>0.
+\]
+
+The worked example in~\cite{floor} treats positive inputs and
+sums from \(0\) through \(n\) inclusive. Here \(\alpha,\beta\)
+may be signed. Divide them by \(c\) with remainders in \([0,c)\)
+and expand after removing the affine quotient. The residual problem
+has \(0\le\alpha,\beta<c\).
+If \(n=0\) or \(\alpha=0\), its moments vanish. Otherwise put
+\(h=P(n-1)\) and \(k_v=\lceil(cv-\beta)/\alpha\rceil\)
+for \(1\le v\le h\). The indices with \(P(r)\ge v\) run from
+\(k_v\) to \(n-1\). Thus the three moments are the sums over \(v\)
+of \(n-k_v\), \(\binom n2-\binom{k_v}2\), and
+\((2v-1)(n-k_v)\), respectively. Writing \(v=j+1\) gives
+\[
+ k_{j+1}=\left\lfloor\frac{cj+c-\beta+\alpha-1}{\alpha}\right\rfloor,
+ \qquad 0\le j<h.
+\]
+One recursive call therefore supplies all three moments. The
+successive moduli follow the Euclidean algorithm.
+
+The arithmetic uses \(O(\log(N+2))\) operations per pattern,
+including the congruences and the floor recursions. The number of
+patterns is \(O(\log^3(N+2))\) because at most two greatest widths
+occur. Initial integers have \(O(\log(N+2))\) bits by the fixed-size
+affine calculations. Each recursive call has \(h<n\), a smaller
+modulus, slope numerator \(c\) and intercept between \(0\) and \(2c\).
+Hence all arguments have \(O(\log(N+2))\) bits. So do the moments,
+which are sums of polynomially many terms of polynomial magnitude
+in \(N+2\). The denominators of the affine weights within each
+pattern have \(O(\log(N+2))\) bits, and a product of denominators
+across all patterns still has polynomial bit length. Hence the
+total is \(O(\log^4(N+2))\) arithmetic operations on integers of
+polynomial bit length.
+
+The exact counts \(R,U\) can also be computed in polynomial bit time.
+For each of at most \((M+1)^4\) width assignments, use four coefficient
+variables, setting the coefficient of a zero-width term to zero.
+Decrease each strict integral upper bound by one to obtain a closed
+box. The box and sum equation define a rational polytope in \(\mathbb R^4\).
+For \(U\), take only nondecreasing widths and impose weak order at ties.
+Dyer's four-dimensional counting theorem~\cite{dyer} applies directly.
+
+\section*{Formal verification}
+
+The standalone Lean file \texttt{Fast.lean} defines both counts from
+binary words and computes the two rational estimates. In the namespace
+\texttt{BinarySquares.Line}, theorems \texttt{fastCorrection\_eq} and
+\texttt{fastEstimate\_eq} identify the executable corrections and estimates
+with their formulas. Theorems \texttt{fast\_error} and \texttt{fast\_limit}
+prove the error bounds and convergence for the full counts \(R,U\).
+In \texttt{BinarySquares}, \texttt{mixed\_bounds} and \texttt{mixed\_limit}
+give the growth bounds and convergence for the retained counts.
+
+The bit-time analysis and the two growth regimes for the full counts
+are written proofs in Sections~\ref{sec:evaluation} and~\ref{sec:growth},
+respectively.
+The checked build used Lean~4.33.1 and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}
+{\texttt{0df444a}}. The audited proofs
+use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The \href{https://github.com/barislabs/math-research/tree/v1.2.0}
+{versioned repository} provides the proof sources and reproduction
+instructions.
+
+\section*{Contributions and AI disclosure}
+
+Baris Ari set the research goals, directed the agent work and decided
+to release the results through BarisLabs, his personal research and
+open-source project. At BarisLabs he studies how to guide and check
+AI agents in support of scientific research and open-source work.
+OpenAI Codex agents searched the literature, developed the mathematical
+arguments, implemented the calculators and verification code,
+formalised the results in Lean, and drafted and revised this paper.
+Separate Codex agents reviewed the mathematics, checked that the
+formal statements match the counting problem, and reviewed the Lean
+proofs. Independent human mathematical review and priority remain
+unconfirmed. Reuse terms and further acknowledgements are in the
+\href{https://github.com/barislabs/math-research/blob/v1.2.0/CREDITS.md}
+{repository credits}.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{mfcs}
+P.~Madhusudan, D.~Nowotka, A.~Rajasekaran and J.~Shallit.
+\newblock Lagrange's theorem for binary squares.
+\newblock In \emph{43rd International Symposium on Mathematical
+Foundations of Computer Science (MFCS 2018)}, LIPIcs~117,
+pp.~18:1--18:14, 2018.
+\newblock \href{https://doi.org/10.4230/LIPIcs.MFCS.2018.18}
+{doi:10.4230/LIPIcs.MFCS.2018.18}.
+
+\bibitem{ordered}
+J.~Shallit, The On-Line Encyclopedia of Integer Sequences.
+\newblock \href{https://oeis.org/A290335}{A290335},
+ordered representations as a sum of four binary squares.
+
+\bibitem{unordered}
+J.~Shallit, The On-Line Encyclopedia of Integer Sequences.
+\newblock \href{https://oeis.org/A298731}{A298731},
+unordered representations as a sum of four binary squares.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions.
+\newblock \href{https://dlmf.nist.gov/26.9}{\S26.9,
+Integer partitions: restricted number and part size},
+identities~26.9.4 and~26.9.6.
+
+\bibitem{floor}
+OI Wiki contributors.
+\newblock \href{https://oi-wiki.org/math/number-theory/euclidean/}
+{Euclidean-like algorithm} (in Chinese), worked example on three floor sums.
+
+\bibitem{dyer}
+M.~Dyer.
+\newblock On counting lattice points in polyhedra.
+\newblock \emph{SIAM Journal on Computing}, 20 (1991), 695--707.
+\newblock \href{https://doi.org/10.1137/0220044}{doi:10.1137/0220044}.
+
+\end{thebibliography}
+\end{document}

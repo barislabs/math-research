@@ -1,4 +1,25 @@
-# How to verify version 1.1.0
+# Reproduce the four-square result in version 1.2.0
+
+Install Git, [Elan](https://github.com/leanprover/elan) and Python 3.10 or later.
+
+```sh
+git clone --branch v1.2.0 https://github.com/barislabs/math-research.git
+cd math-research
+lake exe cache get
+python verify_four.py 30 3069 3148800
+```
+
+The [verifier](verify_four.py) checks [both source hashes](checks/lean-1.2.sha256)
+and requires Lean 4.33.1 and Mathlib at
+`0df444a360eaa60ab8c11dca51a86af692955474`. In a temporary directory it
+compiles the [proof](Proofs/Fast.lean) with extra axiom queries. It checks
+90 public and 162 private theorems against the allowed set of `propext`,
+`Classical.choice` and `Quot.sound`. It then checks four calculator outputs
+and prints exact rational estimates for any targets you supplied.
+The release checks used cached dependencies. The complexity analysis and
+the two growth examples are written proofs in the [paper](four-squares/FourSquares.pdf).
+
+## How to verify version 1.1.0
 
 Install Git, [Elan](https://github.com/leanprover/elan) and Python 3.10 or later.
 Use the tag to reproduce this exact release.

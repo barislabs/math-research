@@ -2,6 +2,16 @@
 
 ## Project and process
 
+For v1.2.0, Baris Ari set the research and verification goals and decided
+to release the four-square result. BarisLabs is his personal project
+studying how to guide and check AI agents while contributing to science
+and open source. OpenAI Codex agents researched the literature, developed
+the mathematical arguments, implemented the algorithms and tests, wrote the
+Lean proofs and paper and prepared the release. Separate agents checked
+the mathematics and formal statements, reviewed the programs and proofs
+and suggested revisions. This describes AI review. No independent human
+mathematical review, priority or endorsement is claimed for this result.
+
 Baris Ari · BarisLabs maintains this repository. BarisLabs is Baris Ari’s
 independent research and open-source initiative. Baris set the research goals
 and approved publication. The original v1.0.0 record also credits him with
@@ -40,6 +50,10 @@ project. It does not assert sole personal authorship of the mathematics.
 - [Madhusudan, Nowotka, Rajasekaran and Shallit](https://doi.org/10.4230/LIPIcs.MFCS.2018.18)
   established the binary square order of four, posed Conjecture 13 and
   introduced the modulus argument used in the [density proof](three-squares/README.md).
+  They also asked for [estimates of the two counts](four-squares/README.md)
+  after Conjecture 14. Jeffrey Shallit contributed the two OEIS entries.
+  The paper credits the classical partition identities, the floor-sum
+  recurrence and Dyer's earlier work on counting lattice points.
 - [Borade and Mayle](https://cs.uwaterloo.ca/journals/JIS/VOL24/Mayle/mayle3.pdf#page=10)
   conjectured the nine bases and gave partial results.
   [Kiri8128](https://kiri8128.hatenablog.com/entry/2025/09/09/225217) gave the

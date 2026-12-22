@@ -4,6 +4,17 @@
 
 Research notes, Lean 4 proofs and reproducible computations in number theory and combinatorics.
 
+## [Version 1.2.0](https://github.com/barislabs/math-research/releases/tag/v1.2.0)
+
+**[How many ways can you write an integer as a sum of four binary squares?](four-squares/README.md)**
+For example, 30 has two representations if you ignore order and ten if you
+count every ordering. This release gives estimates for both counts whose
+relative errors tend to zero as the target grows. It addresses the question
+following Conjecture 14 in the MFCS 2018 paper.
+
+[Paper](four-squares/FourSquares.pdf) · [Proof](Proofs/Fast.lean) ·
+[Calculator](four-squares/Run.lean) · [Verification](VERIFICATION.md)
+
 ## [Version 1.1.0](https://github.com/barislabs/math-research/releases/tag/v1.1.0)
 
 | Question | Result | Proof |
@@ -29,13 +40,14 @@ limit. The [classification](nine-bases/README.md) explains every base in one arg
 ## Reproduce the results
 
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3.10 or later.
-From the repository root, check the three v1.1.0 proofs with
+From the repository root, check the four-square proof and print estimates with
 
 ```sh
 lake exe cache get
-python verify_release.py --jobs 5
+python verify_four.py 30 3069 3148800
 ```
 
+Run `python verify_release.py --jobs 5` for the three v1.1.0 proofs.
 Use a smaller value of `--jobs` to reduce memory use. The [verification guide](VERIFICATION.md)
 explains the checksums and proof scope. Run `python check.py lean` and
 `python check.py python` for the earlier results. The logarithmic estimate in
