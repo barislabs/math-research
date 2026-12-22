@@ -13,9 +13,6 @@ name = "Challenge"
 [[lean_lib]]
 name = "Solution"
 
-[[lean_lib]]
-name = "Estimator"
-
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
