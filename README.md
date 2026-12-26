@@ -4,6 +4,19 @@
 
 Research notes, Lean 4 proofs and reproducible computations in number theory and combinatorics.
 
+## Research notes
+
+- [Partition ratios by parity](partition-ratios/README.md) gives leading constants
+  for the two ratios in Remark 10.6 of Alanazi, Kalita, Mahanta and Saikia.
+  The second ratio grows like a constant times $n^{5/4}$ on even inputs
+  and $n^{3/4}$ on odd inputs.
+- [Largest adjacent jumps](largest-jump/README.md) gives the limiting distribution
+  of the gap between $n$ and the largest absolute adjacent difference in a uniform
+  132-avoiding permutation. The limiting probability of a jump of size $n-1$ is $7/48$.
+
+Both notes contain written proofs and exact Python checks of finite cases.
+Neither proof has been formalised in Lean.
+
 ## [Version 1.2.0](https://github.com/barislabs/math-research/releases/tag/v1.2.0)
 
 **[How many ways can you write an integer as a sum of four binary squares?](four-squares/README.md)**
@@ -57,12 +70,13 @@ explains the checksums and proof scope. Run `python check.py lean` and
 
 Baris Ari directed the research through BarisLabs, his personal project for
 studying how to guide and check AI agents while contributing to open source
-and science. He authorised publication. OpenAI Codex agents carried out the
+and science. He authorised the numbered releases and set the publication
+criteria for subsequent research notes. OpenAI Codex agents carried out the
 mathematical discovery, proof development, formalisation, writing, testing
 and release preparation. Separate AI agents reviewed the arguments and Lean
 files. No external human review, endorsement or priority is claimed.
 
-Use [CITATION.cff](CITATION.cff) for the software. To cite a specific result, include
-the title of the note, the release version
-and the path to the proof. [Credits and licensing](CREDITS.md) list the earlier work,
+Use [CITATION.cff](CITATION.cff) for the v1.2.0 software. To cite a specific
+result, give its title, the path to the proof and the release version or
+the commit for an untagged note. [Credits and licensing](CREDITS.md) list the earlier work,
 the roles of the contributors and the licence for each kind of material.
