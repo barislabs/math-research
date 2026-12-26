@@ -6,6 +6,13 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Antichains in a 3 × 3 × n box](antichain-boxes/README.md) classifies the roots
+  of the polynomial that counts antichains by size. For $n=3,4,5$ there is
+  one nonreal conjugate pair. For every $n\ge6$ all nine roots are simple and negative.
+- [Vertex-weighted graph burning](weighted-burning/README.md) gives the smallest
+  number of vertices for which a connected graph can need more than $2W$ rounds
+  with uniform integer delay $W\ge1$. The answer is $\lfloor15W/4\rfloor+2$.
+
 - [Partition ratios by parity](partition-ratios/README.md) gives leading constants
   for the two ratios in Remark 10.6 of Alanazi, Kalita, Mahanta and Saikia.
   The second ratio grows like a constant times $n^{5/4}$ on even inputs
@@ -14,8 +21,8 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
   of the gap between $n$ and the largest absolute adjacent difference in a uniform
   132-avoiding permutation. The limiting probability of a jump of size $n-1$ is $7/48$.
 
-Both notes contain written proofs and exact Python checks of finite cases.
-Neither proof has been formalised in Lean.
+These notes contain written proofs and exact Python checks.
+The proofs have not been formalised in Lean.
 
 ## [Version 1.2.0](https://github.com/barislabs/math-research/releases/tag/v1.2.0)
 
