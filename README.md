@@ -6,6 +6,9 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros in large boxes](antichain-boxes/large/README.md)
+  occur for all three chain lengths at least 23,284,542.
+  The proof uses the coefficients through degree 14.
 - [Nonreal zeros in 4 × b × n boxes](antichain-boxes/four-long/README.md)
   occur for all integers $b,n\ge4$. Together with the two results for
   side three, this classifies real-rootedness for boxes whose shortest
