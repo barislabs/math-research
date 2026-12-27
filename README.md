@@ -6,6 +6,10 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros in 4 × b × n boxes](antichain-boxes/four-long/README.md)
+  occur for all integers $b,n\ge4$. Together with the two results for
+  side three, this classifies real-rootedness for boxes whose shortest
+  side is three or four.
 - [Nonreal zeros in 3 × b × n boxes](antichain-boxes/three-long/README.md)
   occur for every pair of integers $b,n\ge4$. The proof uses an exact
   polynomial sign check in both dimensions.
