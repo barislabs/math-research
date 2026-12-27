@@ -12,6 +12,9 @@ exact order remains open here. The proof builds on our
 [unequal-budget lemma](../three-delay/PROOF.md) by moving some
 radius-two balls between blocks and allowing more shifts.
 
+The [path-remainder extension](../peel-path/README.md) reaches
+$8W+\lfloor W/2\rfloor$ vertices under an additional spanning-tree condition.
+
 Run these checks with Python 3.12. They independently verify coverage
 by measuring distances from the selected centres in 245 trees.
 

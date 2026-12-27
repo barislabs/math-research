@@ -6,6 +6,9 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Graph burning with a path remainder](weighted-burning/peel-path/README.md).
+  For uniform delay $W$, the bound of $3W$ rounds extends to
+  $8W+\lfloor W/2\rfloor$ vertices under a condition on a spanning tree.
 - [Nonreal zeros for side six and for two long sides](antichain-boxes/six-and-tail/README.md).
   The computer-assisted proof covers every box with shortest side six.
   It also covers boxes with one side at least five and both other sides
