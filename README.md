@@ -6,6 +6,14 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Antichains in a 3 × 4 × n box](antichain-boxes/three-by-four/README.md)
+  have a counting polynomial with six simple negative roots and three
+  nonreal conjugate pairs for every $n\ge7$. The proof also classifies
+  the six smaller heights.
+- [Burning a graph in three delay periods](weighted-burning/three-delay/README.md).
+  With uniform positive integer delay $W$, every connected graph on at
+  most $\lfloor31W/4\rfloor+1$ vertices burns within $3W$ rounds.
+  The exact threshold remains open.
 - [Antichains in a 3 × 3 × n box](antichain-boxes/README.md) classifies the roots
   of the polynomial that counts antichains by size. For $n=3,4,5$ there is
   one nonreal conjugate pair. For every $n\ge6$ all nine roots are simple and negative.
