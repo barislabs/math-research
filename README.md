@@ -6,11 +6,19 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros in 3 × b × n boxes](antichain-boxes/three-long/README.md)
+  occur for every pair of integers $b,n\ge4$. The proof uses an exact
+  polynomial sign check in both dimensions.
+- [Three-radius covers through 8W vertices](weighted-burning/eight/README.md).
+  Every connected graph with uniform positive integer delay $W$ and
+  at most $8W$ vertices burns within $3W$ rounds. The checker constructs
+  centres for a supplied tree.
+
 - [Antichains in a 3 × 4 × n box](antichain-boxes/three-by-four/README.md)
   have a counting polynomial with six simple negative roots and three
   nonreal conjugate pairs for every $n\ge7$. The proof also classifies
   the six smaller heights.
-- [Burning a graph in three delay periods](weighted-burning/three-delay/README.md).
+- [Earlier three-delay bound](weighted-burning/three-delay/README.md).
   With uniform positive integer delay $W$, every connected graph on at
   most $\lfloor31W/4\rfloor+1$ vertices burns within $3W$ rounds.
   The exact threshold remains open.
