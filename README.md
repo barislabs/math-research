@@ -6,6 +6,10 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros for side six and for two long sides](antichain-boxes/six-and-tail/README.md).
+  The computer-assisted proof covers every box with shortest side six.
+  It also covers boxes with one side at least five and both other sides
+  at least 3,145,975,089,910. This is a sufficient bound.
 - [Nonreal zeros in 5 × b × c boxes](antichain-boxes/five-long/README.md)
   occur for all integers $b,c\ge5$. Two exact determinant checks
   cover the entire range.

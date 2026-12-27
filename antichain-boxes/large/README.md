@@ -8,17 +8,23 @@ incomparable points, counting the empty set once.
 $\sum_k A_k z^k$ has a nonreal conjugate pair.** The lengths can
 vary independently. No restriction on their ratios is needed.
 
+If one side is smaller, the [two-long-side result](../six-and-tail/README.md)
+also gives a nonreal conjugate pair when that side is at least five
+and both remaining sides are at least 3,145,975,089,910.
+
 The [proof](PROOF.md) uses only the first 14 degrees. If every root
 were real, a particular sum of squares formed from the roots would
 be nonnegative. The checker constructs a rational witness for which
 an upper bound on this sum is strictly negative. It counts rank
 patterns, so its running time does not grow with the volume of a box.
 
-The boundary below concerns this estimate. The question for all boxes
-with shortest side from 5 to 23,284,541 remains unresolved here.
+The boundary below concerns this estimate. For sorted sides $a\le b\le c$,
+the combined results leave possible gaps only for $7\le a<23{,}284{,}542$
+and $b<3{,}145{,}975{,}089{,}910$.
 For shorter sides see [the 3 × 3 × n classification](../README.md),
-[the other side-three boxes](../three-long/README.md) and
-[the side-four result](../four-long/README.md).
+[the other side-three boxes](../three-long/README.md),
+[side four](../four-long/README.md), [side five](../five-long/README.md)
+and [side six](../six-and-tail/README.md).
 
 ## Reproduce the certificate
 

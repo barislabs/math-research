@@ -10,8 +10,9 @@ Together with the results for [3 × 3 × c](../README.md),
 and [side four](../four-long/README.md), this gives a classification
 when the shortest side is three, four or five. Among those boxes,
 only 3 × 3 × c with $c\ge6$ have all zeros real, up to permutation.
-The [large-box bound](../large/README.md) covers a separate range.
-The general case for shortest side at least six remains open here.
+The [side-six proof](../six-and-tail/README.md) extends this classification
+through shortest side six. It also covers some boxes beyond the
+[large-box bound](../large/README.md) when two sides are sufficiently long.
 
 ## How to check it
 
