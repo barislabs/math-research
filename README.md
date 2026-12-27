@@ -6,6 +6,9 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros in 5 × b × c boxes](antichain-boxes/five-long/README.md)
+  occur for all integers $b,c\ge5$. Two exact determinant checks
+  cover the entire range.
 - [Nonreal zeros in large boxes](antichain-boxes/large/README.md)
   occur for all three chain lengths at least 23,284,542.
   The proof uses the coefficients through degree 14.
