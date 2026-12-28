@@ -6,6 +6,12 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Nonreal zeros for a family of four-chain products](antichain-boxes/four-chains/README.md).
+  For every $2\le b\le c$, the antichain polynomial of
+  $[2]\times[2]\times[b]\times[c]$ has a nonreal conjugate pair.
+- [Three-radius covers by joining small tree blocks](weighted-burning/block-joins/README.md).
+  Under the stated peel, partition and budget conditions, a spanning
+  tree admits a cover giving a burning bound of $3W$ for uniform delay $W$.
 - [Real-rootedness for three chains of lengths at least three](antichain-boxes/eight/README.md).
   For $3\le a\le b\le c$, all roots are real exactly when $a=b=3$ and $c\ge6$.
   The new certificate covers $a\ge8$ and links the earlier cases.
