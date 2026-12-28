@@ -6,6 +6,9 @@ Research notes, Lean 4 proofs and reproducible computations in number theory and
 
 ## Research notes
 
+- [Real-rootedness for three chains of lengths at least three](antichain-boxes/eight/README.md).
+  For $3\le a\le b\le c$, all roots are real exactly when $a=b=3$ and $c\ge6$.
+  The new certificate covers $a\ge8$ and links the earlier cases.
 - [Nonreal zeros in 7 × b × c boxes](antichain-boxes/seven/README.md)
   occur for every pair of integers $b,c\ge7$. One determinant suffices.
 - [Graph burning with a path remainder](weighted-burning/peel-path/README.md).

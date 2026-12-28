@@ -1,0 +1,86 @@
+{
+  "canonicalAllTypesSHA256": "0ff3a82d9de469271bcd19cfcba8726e81249bccefae90d331a2ac2f68fc9eb8",
+  "degree12Source": "Grouped counter at degree 12 and minima 1\u201312",
+  "degree13SourceSlices": "Eleven disjoint minimum-rank slices and the joint 12\u201313 slice",
+  "projectionReceipts": {
+    "10": {
+      "exit": 0,
+      "maxRSSKiB": 5556,
+      "receipt": "projection-receipts/side-10.txt",
+      "resourceReceiptSHA256": "78ed6c55a43e65be6148bbefad1052560de95d6063a3f40347048fa267dfab1f",
+      "scope": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "stdoutSHA256": "e4a0c26dd743d9ab90cc1f9fb5927b22208cc5920d2a41d7623ad74674ca5fae",
+      "wallSeconds": 51.315867975
+    },
+    "12": {
+      "exit": 0,
+      "maxRSSKiB": 19568,
+      "receipt": "projection-receipts/side-12.txt",
+      "resourceReceiptSHA256": "ce0a8b70b834b9d645d22cf6b143e6896440c368e713298fca68c5a8efad93f6",
+      "scope": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "stdoutSHA256": "380b854f1f242e8043919358d2860600aa23bf7ea225ca0dceaf8e40d7cd6d46",
+      "wallSeconds": 396.438057562
+    },
+    "8": {
+      "exit": 0,
+      "maxRSSKiB": 57680,
+      "receipt": "projection-receipts/side-8.txt",
+      "resourceReceiptSHA256": "630fe7a2de2a728c0450cac06c9dc8366b12b74262c2a6748be5f169a68eddde",
+      "scope": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "stdoutSHA256": "c57d04c173d8c9e2d85e889e2d8688ba6b2407364eae2e92f330d440575d83ff",
+      "wallSeconds": 4.830181689
+    }
+  },
+  "rows": 1119
+}

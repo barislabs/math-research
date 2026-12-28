@@ -1,0 +1,13 @@
+{"degree": 1, "fullyDistinct": 1, "profiles": 1}
+{"degree": 2, "fullyDistinct": 3, "profiles": 2}
+{"degree": 3, "fullyDistinct": 17, "profiles": 5}
+{"degree": 4, "fullyDistinct": 151, "profiles": 14}
+{"degree": 5, "fullyDistinct": 1899, "profiles": 42}
+{"degree": 6, "fullyDistinct": 31711, "profiles": 132}
+{"degree": 7, "fullyDistinct": 672697, "profiles": 429}
+{"degree": 8, "fullyDistinct": 17551323, "profiles": 1430}
+{"degree": 9, "fullyDistinct": 549500451, "profiles": 4862}
+{"degree": 10, "fullyDistinct": 20246665349, "profiles": 16796}
+{"degree": 11, "fullyDistinct": 864261579999, "profiles": 58786}
+{"degree": 12, "fullyDistinct": 42190730051687, "profiles": 208012}
+{"degree": 13, "fullyDistinct": 2329965898878307, "profiles": 742900}
